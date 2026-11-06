@@ -1,0 +1,30 @@
+/* ===== NEU: Projekte-Raster mit Ausnahme-Box fuer Querformat ===== */
+.proj-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+
+/* die Ausnahme: ganze Breite, Video links, Text rechts */
+.proj-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;padding:22px}
+.proj-wide .vid-card{aspect-ratio:16/9;max-width:none;margin:0;border-radius:4px;box-shadow:0 20px 50px rgba(26,26,26,.14)}
+.proj-wide .proj-meta{margin-bottom:14px}
+.proj-wide .proj-meta img{height:30px}
+.proj-wide h3{font-size:26px;margin-bottom:10px}
+.proj-wide p{font-size:16.5px;margin-bottom:18px}
+.proj-wide .aud-list li{font-size:13px;padding:7px 13px}
+.proj-wide .vid-cap b{font-size:17px}
+
+@media(max-width:1180px){.proj-wide{gap:28px}}
+@media(max-width:860px){
+  .proj-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;gap:22px}
+  .proj-wide{grid-template-columns:1fr;gap:20px;padding:20px}
+  .proj-wide .vid-card{margin-bottom:0}
+  .proj-wide h3{font-size:21px}
+  .proj-wide p{font-size:15px}
+}
+
+/* Querformat-Box: Abspieltaste und Bildunterschrift auf dem Handy kleiner,
+   damit sie sich im flachen 16:9-Bild nicht ueberlappen */
+@media(max-width:860px){
+  .proj-wide .vid-play{width:58px;height:58px}
+  .proj-wide .vid-play svg{width:22px;height:22px}
+  .proj-wide .vid-cap{padding:14px 16px}
+  .proj-wide .vid-cap b{font-size:15px}
+}
