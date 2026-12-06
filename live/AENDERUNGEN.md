@@ -1,0 +1,60 @@
+# Live-Änderungen novara-media.ch
+
+Die Seite wird nicht aus diesem Repo ausgeliefert. Sie steckt base64-kodiert in
+sieben Wix-Custom-Embeds (`Daten 1` bis `Daten 7`), zusammengesetzt vom
+`Assembler`-Embed. Dieses Verzeichnis hält fest, was live gesetzt wurde.
+
+## Aufbau
+
+| Baustein | Wo |
+|---|---|
+| Nutzlast, 7 Teile | Embeds `53e1fa5f…`, `4682152e…`, `5a18c496…`, `f857d188…`, `158bb58a…`, `dbaa9cc8…`, `80914109…` |
+| Zusammensetzen, Seitenskript | Embed `e5fbf6a0-34cd-41a3-ac9e-faa92c40b43f` |
+| Leiste, WhatsApp | Embed `a4b9ab49-5800-4d2e-8a89-0d5390d15b43` |
+
+Kennung am Anfang und Ende der Nutzlast: `<!--NV:d9f2a3b1-->`. Stimmt sie nicht,
+zeigt der Assembler die ursprüngliche Wix-Seite.
+
+Jeder Teil muss eine durch 3 teilbare Bytelänge haben, sonst lässt sich base64
+nicht teilweise aneinanderhängen. Pro Embed höchstens 15000 Zeichen.
+
+## Was neu ist
+
+Neues Design: Navigation, Hero, Laufzeile, zwei Kacheln, Leistungen, Projekte,
+Preise, Richtpreis-Rechner, Agenturen, Team, Zahlen.
+
+Unverändert aus der alten Seite übernommen: Prozess, Referenzen, Partner, FAQ,
+Kontaktformular, Fusszeile, Impressum, AGB, Datenschutz.
+
+Der Assembler greift jetzt auf `/`, `/videos`, `/agenturen` und `/kontakt` und
+springt dort zum passenden Abschnitt.
+
+## Fallen, die uns eingeholt haben
+
+**Filter am alten Stylesheet.** Die Auswahl der weiterhin nötigen Regeln lief
+über ein Textmuster auf den Auswahlregeln. Steht ein Kommentar unmittelbar vor
+einer Regel, gehört er zur gelesenen Auswahlregel. `footer{…}` fiel deshalb
+heraus und die Fusszeile stand weiss auf weiss. Regeln mit Punkt im Namen waren
+nicht betroffen, weil dort auf Teilzeichenketten geprüft wird. Beim nächsten Mal
+Kommentare vor dem Filtern entfernen.
+
+**html-Hintergrund.** Der Versteck-Stil des Assemblers setzt `html` auf
+`#1A1A1A`. Ein weisser `body` reicht nicht, weil der Körper nicht die ganze
+Höhe einnimmt. `html{background:#FFF}` am Ende des Stylesheets löst es.
+
+**Laufzeile stockte.** Ein Scroll-Handler schrieb bei jedem Ereignis
+`animationDuration` neu, was die Animation jedes Mal neu ansetzt. Entfernt.
+
+**PATCH braucht `revision`**, sonst 400. **SEO-PATCH braucht `fieldMask`**,
+sonst 400. Ein eigener Veröffentlichen-Aufruf ist nicht nötig: Custom Code geht
+sofort live.
+
+## Noch offen
+
+- Ridamm und Hirschen fehlen bei den Projekten, es gibt weder Video noch Logo
+  in der Wix-Mediathek.
+- `/kontakt` steht auf "vor Suchmaschinen verbergen" und fehlt in der Sitemap.
+- `/videos` und `/agenturen` haben noch keine eigenen Suchmaschinen-Angaben.
+- Die AGB nennen unter Punkt 5 weiterhin Content-Partnerschaft ab CHF 590 und
+  Immobilien-Objektvideo ab CHF 550. Das ist ein Vertragstext, nicht Werbung,
+  darum unangetastet. Luka entscheidet.
