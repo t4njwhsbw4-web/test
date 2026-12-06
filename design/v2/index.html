@@ -81,7 +81,7 @@ h1 em{font-style:normal;color:var(--pink)}
 .tile{cursor:pointer}
 .tile-line{position:absolute;top:0;left:0;height:3px;width:0;background:var(--pink);z-index:3;transition:width .7s cubic-bezier(.16,1,.3,1)}
 .tile:hover .tile-line{width:100%}
-.tile-badge{position:absolute;top:clamp(28px,3vw,44px);right:clamp(28px,3vw,48px);z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);color:#fff;font-family:var(--d);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;transition:background .35s,color .35s,border-color .35s}
+.tile-badge{position:absolute;top:clamp(28px,3vw,44px);left:var(--gut);z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);color:#fff;font-family:var(--d);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;transition:background .35s,color .35s,border-color .35s}
 .tile:hover .tile-badge{background:var(--pink);color:var(--ink);border-color:var(--pink)}
 .tile-arrow{position:absolute;right:clamp(28px,3vw,48px);bottom:clamp(28px,3vw,44px);z-index:3;width:74px;height:74px;border-radius:50%;background:var(--white);display:grid;place-items:center;transition:transform .5s cubic-bezier(.16,1,.3,1),background .35s}
 .tile-arrow svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;transition:stroke .35s,transform .5s cubic-bezier(.16,1,.3,1)}
@@ -103,7 +103,6 @@ h1 em{font-style:normal;color:var(--pink)}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,14,.30) 0%,rgba(14,14,14,.50) 45%,rgba(14,14,14,.86) 100%);transition:background .6s}
 .tile:hover .tile-bg{transform:scale(1.12)}
 .tile:hover::before{background:linear-gradient(180deg,rgba(14,14,14,.20) 0%,rgba(14,14,14,.42) 45%,rgba(14,14,14,.92) 100%)}
-.tile-n{position:absolute;top:clamp(28px,3vw,44px);left:clamp(28px,3vw,48px);font-family:var(--d);font-weight:700;font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.6)}
 .tile h2{color:var(--white);font-size:clamp(28px,3.6vw,46px)}
 .tile p{color:rgba(255,255,255,.72);font-size:15.5px;margin-top:12px;max-width:320px}
 .tile-go{margin-top:20px;display:block;font-family:var(--d);font-weight:500;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.6);max-width:78%}
@@ -111,8 +110,8 @@ h1 em{font-style:normal;color:var(--pink)}
 .tile:hover .tile-go i{transform:translateX(7px)}
 .tiles>.tile:first-child{padding-left:var(--gut)}
 .tiles>.tile:last-child{padding-right:var(--gut)}
-.tiles>.tile:first-child .tile-n{left:var(--gut)}
-@media(max-width:800px){.tiles{grid-template-columns:1fr;gap:14px;padding-bottom:14px}.tiles>.tile{padding-left:28px;padding-right:28px}.tiles>.tile .tile-n{left:28px}}
+.tiles>.tile:last-child .tile-badge{left:clamp(28px,3vw,48px)}
+.tiles>.tile:first-child @media(max-width:800px){.tiles{grid-template-columns:1fr;gap:14px;padding-bottom:14px}.tile-badge{left:28px}.tiles>.tile{padding-left:28px;padding-right:28px}.tiles>.tile }
 
 /* ---------- ABSCHNITT ---------- */
 .sec{padding:clamp(72px,9vw,128px) 0}
@@ -305,7 +304,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-si
   <a class="tile" href="#videos">
     <span class="tile-bg"><img src="poster-fatboys-final.jpg" alt=""></span>
     <span class="tile-line"></span>
-    <span class="tile-n">01</span>
     <span class="tile-badge">Zur Seite</span>
     <h2>Videos für<br>Unternehmen</h2>
     <p>Fertige Videos. Konzept, Dreh und Schnitt aus einer Hand.</p>
@@ -315,7 +313,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-si
   <a class="tile" href="#agenturen">
     <span class="tile-bg"><img src="poster-hookipa.jpg" alt=""></span>
     <span class="tile-line"></span>
-    <span class="tile-n">02</span>
     <span class="tile-badge">Zur Seite</span>
     <h2>Drehservice<br>für Agenturen</h2>
     <p>Wir filmen nach Ihrem Briefing. Sie schneiden.</p>
