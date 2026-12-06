@@ -61,6 +61,7 @@ h1 .ln:nth-child(2)>span{animation-delay:.09s}
 h1 .ln:nth-child(3)>span{animation-delay:.18s}
 @keyframes up{to{transform:none}}
 h1 em{font-style:normal;color:var(--pink)}
+}
 .sub{margin-top:30px;max-width:620px;font-size:clamp(17px,2vw,21px);color:var(--mute);opacity:0;animation:fade .9s .55s forwards}
 @keyframes fade{to{opacity:1}}
 
@@ -77,41 +78,44 @@ h1 em{font-style:normal;color:var(--pink)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ---------- ZWEI KACHELN ---------- */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,26px);background:transparent;padding:0 0 clamp(14px,1.8vw,26px)}
-.tile{cursor:pointer}
-.tile-line{position:absolute;top:0;left:0;height:3px;width:0;background:var(--pink);z-index:3;transition:width .7s cubic-bezier(.16,1,.3,1)}
-.tile:hover .tile-line{width:100%}
-.tile-badge{position:absolute;top:clamp(28px,3vw,44px);left:var(--gut);z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);color:#fff;font-family:var(--d);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;transition:background .35s,color .35s,border-color .35s}
-.tile:hover .tile-badge{background:var(--pink);color:var(--ink);border-color:var(--pink)}
-.tile-arrow{position:absolute;right:clamp(28px,3vw,48px);bottom:clamp(28px,3vw,44px);z-index:3;width:74px;height:74px;border-radius:50%;background:var(--white);display:grid;place-items:center;transition:transform .5s cubic-bezier(.16,1,.3,1),background .35s}
-.tile-arrow svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;transition:stroke .35s,transform .5s cubic-bezier(.16,1,.3,1)}
-.tile:hover .tile-arrow{transform:scale(1.14);background:var(--pink)}
-.tile:hover .tile-arrow svg{transform:translateX(3px)}
-.tile:hover .tile-bg img{filter:grayscale(0) contrast(1.02) saturate(1.05)}
-.tile-bg img{transition:filter .8s ease}
-@media(hover:none),(pointer:coarse),(max-width:800px){
-  .tile-arrow{background:var(--pink)}
-  .tile-arrow svg{stroke:var(--ink)}
-  .tile-line{width:100%}
-  .tile-badge{background:var(--pink);color:var(--ink);border-color:var(--pink)}
-  .tile-bg img{filter:grayscale(0) contrast(1.02)}
-}
-@media(max-width:560px){.tile-arrow{width:58px;height:58px}.tile-arrow svg{width:20px;height:20px}}
-.tile{position:relative;background:var(--white);padding:clamp(34px,4vw,56px) clamp(28px,3vw,48px) clamp(28px,3vw,44px);--gut:max(28px,calc((100vw - 1240px)/2 + 28px));min-height:clamp(300px,34vw,430px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
-.tile-bg{position:absolute;inset:0;z-index:-2;opacity:.9;transform:scale(1.04);transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .7s}
-.tile-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,14,.30) 0%,rgba(14,14,14,.50) 45%,rgba(14,14,14,.86) 100%);transition:background .6s}
-.tile:hover .tile-bg{transform:scale(1.12)}
-.tile:hover::before{background:linear-gradient(180deg,rgba(14,14,14,.20) 0%,rgba(14,14,14,.42) 45%,rgba(14,14,14,.92) 100%)}
-.tile h2{color:var(--white);font-size:clamp(28px,3.6vw,46px)}
-.tile p{color:rgba(255,255,255,.72);font-size:15.5px;margin-top:12px;max-width:320px}
-.tile-go{margin-top:20px;display:block;font-family:var(--d);font-weight:500;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.6);max-width:78%}
-.tile-go i{font-style:normal;display:inline-block;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.tile:hover .tile-go i{transform:translateX(7px)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,26px);padding-bottom:clamp(14px,1.8vw,26px)}
+.tile{position:relative;cursor:pointer;padding:clamp(34px,4vw,56px) clamp(28px,3vw,48px) clamp(28px,3vw,44px);--gut:max(28px,calc((100vw - 1240px)/2 + 28px));min-height:clamp(320px,36vw,460px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--ink)}
 .tiles>.tile:first-child{padding-left:var(--gut)}
 .tiles>.tile:last-child{padding-right:var(--gut)}
-.tiles>.tile:last-child .tile-badge{left:clamp(28px,3vw,48px)}
-.tiles>.tile:first-child @media(max-width:800px){.tiles{grid-template-columns:1fr;gap:14px;padding-bottom:14px}.tile-badge{left:28px}.tiles>.tile{padding-left:28px;padding-right:28px}.tiles>.tile }
+
+.tile-bg{position:absolute;inset:0;z-index:0;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.tile-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .8s ease}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,14,14,.34) 0%,rgba(14,14,14,.52) 45%,rgba(14,14,14,.88) 100%);transition:background .6s}
+.tile>h2,.tile>p,.tile>.tile-go,.tile>.tile-bar{position:relative;z-index:2}
+.tile:hover .tile-bg{transform:scale(1.12)}
+.tile:hover .tile-bg img{filter:grayscale(0) contrast(1.02) saturate(1.05)}
+.tile:hover::before{background:linear-gradient(180deg,rgba(14,14,14,.24) 0%,rgba(14,14,14,.44) 45%,rgba(14,14,14,.92) 100%)}
+
+.tile h2{color:var(--white);font-size:clamp(28px,3.6vw,46px)}
+.tile p{color:rgba(255,255,255,.74);font-size:15.5px;margin-top:12px;max-width:340px}
+.tile-go{margin-top:18px;display:block;font-family:var(--d);font-weight:500;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.58);max-width:80%}
+
+.tile-bar{margin-top:clamp(20px,2.4vw,30px);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.26)}
+.tile-bar::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--pink);transition:width .8s cubic-bezier(.16,1,.3,1)}
+.tile-bar b{font-family:var(--d);font-weight:700;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:#fff;transition:color .35s}
+.tile-bar svg{width:46px;height:12px;overflow:visible;flex:none}
+.tile-bar svg line,.tile-bar svg polyline{stroke:#fff;stroke-width:1.6;fill:none;transition:stroke .35s,transform .6s cubic-bezier(.16,1,.3,1)}
+.tile-bar svg line{transform-origin:left center}
+.tile:hover .tile-bar::before{width:100%}
+.tile:hover .tile-bar b{color:var(--pink)}
+.tile:hover .tile-bar svg line{transform:scaleX(1.25)}
+.tile:hover .tile-bar svg polyline{transform:translateX(11px)}
+.tile:hover .tile-bar svg line,.tile:hover .tile-bar svg polyline{stroke:var(--pink)}
+
+/* Ohne Maus sieht man kein Darueberfahren: Leiste ist dort von Anfang an pink */
+@media(max-width:800px){
+  .tiles{grid-template-columns:1fr;gap:14px;padding-bottom:14px}
+  .tiles>.tile{padding-left:28px;padding-right:28px}
+  .tile-bar::before{width:100%}
+  .tile-bar b{color:var(--pink)}
+  .tile-bar svg line,.tile-bar svg polyline{stroke:var(--pink)}
+  .tile-bg img{filter:grayscale(0) contrast(1.02)}
+}
 
 /* ---------- ABSCHNITT ---------- */
 .sec{padding:clamp(72px,9vw,128px) 0}
@@ -303,21 +307,17 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-si
 <section class="tiles">
   <a class="tile" href="#videos">
     <span class="tile-bg"><img src="poster-fatboys-final.jpg" alt=""></span>
-    <span class="tile-line"></span>
-    <span class="tile-badge">Zur Seite</span>
     <h2>Videos für<br>Unternehmen</h2>
     <p>Fertige Videos. Konzept, Dreh und Schnitt aus einer Hand.</p>
     <span class="tile-go">Event-Videos · Unternehmensfilme · Kurzvideos</span>
-    <span class="tile-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+    <span class="tile-bar"><b>Videos ansehen</b><svg viewBox="0 0 46 12" aria-hidden="true"><line x1="0" y1="6" x2="34" y2="6"/><polyline points="29,1 34,6 29,11"/></svg></span>
   </a>
   <a class="tile" href="#agenturen">
     <span class="tile-bg"><img src="poster-hookipa.jpg" alt=""></span>
-    <span class="tile-line"></span>
-    <span class="tile-badge">Zur Seite</span>
     <h2>Drehservice<br>für Agenturen</h2>
     <p>Wir filmen nach Ihrem Briefing. Sie schneiden.</p>
     <span class="tile-go">Rohmaterial in 4K · innert 24 Stunden</span>
-    <span class="tile-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+    <span class="tile-bar"><b>Drehservice ansehen</b><svg viewBox="0 0 46 12" aria-hidden="true"><line x1="0" y1="6" x2="34" y2="6"/><polyline points="29,1 34,6 29,11"/></svg></span>
   </a>
 </section>
 
@@ -484,6 +484,14 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-si
     });
   }, {threshold:.15, rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // Hintergrundvideos in Zeitlupe, damit es ruhig wirkt
+  document.querySelectorAll('video.bgv').forEach(function(v){
+    v.playbackRate = 0.55;
+    v.addEventListener('loadeddata', function(){ if (v.duration > 6) { try { v.currentTime = v.duration * 0.35; } catch(e){} } }, {once:true});
+    v.addEventListener('loadedmetadata', function(){ v.playbackRate = 0.55; });
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+  });
 
   // Ueberschriften in Woerter zerlegen, damit sie sich aufbauen koennen
   document.querySelectorAll('h2.big, .end h2').forEach(function(el){
