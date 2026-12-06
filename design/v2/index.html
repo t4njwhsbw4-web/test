@@ -193,15 +193,34 @@ h2.big{font-size:clamp(32px,5.4vw,66px);max-width:14ch}
 @media(max-width:860px){.ag-grid{grid-template-columns:1fr}}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:11px;font-family:var(--d);font-weight:700;font-size:15.5px;padding:15px 28px;border-radius:999px;border:1.5px solid var(--ink);transition:background .3s,color .3s,transform .3s}
+.btn{position:relative;overflow:hidden;z-index:0;display:inline-flex;align-items:center;gap:11px;font-family:var(--d);font-weight:700;font-size:15.5px;padding:15px 28px;border-radius:999px;border:1.5px solid var(--ink);transition:color .35s,border-color .35s,transform .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--white)}
 .btn i{font-style:normal;transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .btn:hover{background:var(--ink);color:var(--white)}
 .btn:hover i{transform:translateX(6px)}
 .btn-fill{background:var(--ink);color:var(--white)}
-.btn-fill:hover{background:var(--pink);color:var(--ink);border-color:var(--pink)}
-.btn-light{border-color:rgba(255,255,255,.3);color:var(--white)}
-.btn-light:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+.btn-fill::before{background:var(--pink)}
+.btn-fill:hover{color:var(--ink);border-color:var(--pink)}
+.btn-light{border-color:rgba(255,255,255,.32);color:var(--white)}
+.btn-light::before{background:var(--white)}
+.btn-light:hover{color:var(--ink);border-color:var(--white)}
 .mt{margin-top:clamp(34px,4vw,52px)}
+
+/* Team */
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,60px);margin-top:clamp(40px,5vw,64px);max-width:860px}
+.m-ph{overflow:hidden;aspect-ratio:4/5;background:var(--grey-1,#F2F2F2);clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1)}
+.m.in .m-ph{clip-path:inset(0 0 0 0)}
+.m-ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1);transform:scale(1.03);transition:filter .7s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.m:hover .m-ph img{filter:grayscale(0);transform:scale(1.08)}
+.m h3{font-size:clamp(20px,2.4vw,27px);margin-top:20px}
+.m-role{font-family:var(--d);font-weight:700;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:7px}
+.m-txt{color:var(--mute);font-size:15.5px;margin-top:12px}
+.m-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--d);font-weight:700;font-size:14.5px;position:relative}
+.m-link::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1.5px;background:var(--pink);transition:right .45s cubic-bezier(.16,1,.3,1)}
+.m-link:hover::after{right:0}
+@media(max-width:620px){.tm{grid-template-columns:1fr;gap:38px;max-width:420px}}
 
 /* Zahlen */
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,64px)}
@@ -439,6 +458,30 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-si
         <div class="ag-geo"><span>Ostschweiz</span><span>Rheintal</span><span>Liechtenstein</span><span>Bodensee</span></div>
 
         <div class="mt"><a class="btn btn-light" href="#projekte">Unsere Bildqualität ansehen <i>→</i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ TEAM ============ -->
+<section class="sec" id="team">
+  <div class="wrap">
+    <span class="sec-k rv">Team</span>
+    <h2 class="big rv">Zwei Leute, kurze Wege.</h2>
+    <div class="tm">
+      <div class="m rv">
+        <div class="m-ph"><img src="team-luka-jovkic.jpg" alt="Luka Jovkic" loading="lazy"></div>
+        <h3>Luka Jovkic</h3>
+        <p class="m-role">Administration und Organisation</p>
+        <p class="m-txt">Ihr Ansprechpartner von der ersten Anfrage bis zur Lieferung.</p>
+      </div>
+      <div class="m rv">
+        <div class="m-ph"><img src="team-keyse-adam-swiss.jpg" alt="Keyse Adam Swiss" loading="lazy"></div>
+        <h3>Keyse Adam Swiss</h3>
+        <p class="m-role">Webseiten und Technik</p>
+        <p class="m-txt">Technischer Partner für Websites und alles, was dahinter läuft.</p>
+        <a class="m-link" href="https://keyenterprises.ch" target="_blank" rel="noopener">keyenterprises.ch</a>
       </div>
     </div>
   </div>
