@@ -29,6 +29,26 @@ Kontaktformular, Fusszeile, Impressum, AGB, Datenschutz.
 Der Assembler greift jetzt auf `/`, `/videos`, `/agenturen` und `/kontakt` und
 springt dort zum passenden Abschnitt.
 
+Zwischen den zwei Kacheln und den Leistungen steht der Unternehmensfilm,
+86 Sekunden, Abschnitt `#film`.
+
+## Dateien nach Wix bekommen
+
+Der Rechner hier kann nicht direkt in die Wix-Mediathek hochladen, und die
+Dateien lassen sich auch nicht durch das Werkzeug schleusen: sie kaemen als
+Text an und sprengen den Arbeitsspeicher. Was geht: Datei in dieses oeffentliche
+Repo legen, pushen, und Wix die Datei selbst holen lassen:
+
+    POST https://www.wixapis.com/site-media/v1/files/import
+    { url, displayName, mediaType, mimeType }
+
+Die Adresse mit dem Commit-Hash bilden, nicht mit dem Zweignamen, weil dieser
+Schraegstriche enthaelt:
+`https://raw.githubusercontent.com/<owner>/<repo>/<sha>/assets/<datei>`
+
+Wix bereitet Videos danach selbst auf, 1080p bis 360p stehen kurz darauf
+bereit.
+
 ## Fallen, die uns eingeholt haben
 
 **Filter am alten Stylesheet.** Die Auswahl der weiterhin nötigen Regeln lief
