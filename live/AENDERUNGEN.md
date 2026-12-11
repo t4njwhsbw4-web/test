@@ -225,11 +225,14 @@ sobald der Code auf `/impressum` ausgeliefert wird.
 **Logo Ridamm City** aus ridammcity.li geholt, als PNG gerendert, in die
 Wix-Mediathek importiert und in die Kundenleiste gesetzt.
 
-### Offen bei den Logos
+### Logos vollstaendig
 
-- **Gasthaus Hirschen, Mauren** und **Rebstock, Wil** haben keine
-  auffindbare Website. Dateien muessen von Luka kommen.
-- **Gemeinde Balgach**: Das Logo enthaelt das Gemeindewappen. Nach dem
-  Schweizer Wappenschutzgesetz duerfen Gemeindewappen grundsaetzlich nur von
-  der Gemeinde selbst verwendet werden. Ohne schriftliche Erlaubnis bleibt
-  der Schriftzug stehen.
+Alle sieben Kunden stehen jetzt mit Logo in der Leiste, kein Schriftzug mehr.
+Ridamm City kam von ridammcity.li. Gasthaus zum Hirschen, Restaurant Rebstock
+und Balgach hat Luka selbst geliefert, weiss auf transparent; hier invertiert,
+zugeschnitten und in die Wix-Mediathek importiert.
+
+Hinweis, einmal gesagt und von Luka entschieden: Das Balgach-Logo enthaelt das
+Gemeindewappen. Nach dem Schweizer Wappenschutzgesetz ist die Verwendung von
+Gemeindewappen durch Dritte grundsaetzlich der Gemeinde vorbehalten. Luka hat
+die Datei selbst geschickt, damit steht es drin.
