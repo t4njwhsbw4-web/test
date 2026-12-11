@@ -49,6 +49,17 @@ Schraegstriche enthaelt:
 Wix bereitet Videos danach selbst auf, 1080p bis 360p stehen kurz darauf
 bereit.
 
+## Spaeter geaendert
+
+- Partner-Abschnitt (Key Enterprises) entfernt.
+- Fusszeilen-Links zeigten auf `#leistungen`, `#beispiel` und `#preise`; die
+  ersten beiden gibt es nicht mehr, der dritte hatte keine Sprungmarke. Liste
+  neu: Videos, Film, Projekte, Prozess, Preise, Agenturen, Referenzen, Team.
+  Dem Preis-Abschnitt `id="preise"` gegeben.
+- Zahlen-Leiste auf drei Werte: 80+ Videos, 2'000+ Clips, 24h
+  Rohmaterial-Lieferung. Zaehler formatiert jetzt mit `toLocaleString('de-CH')`,
+  damit 2000 als 2'000 erscheint.
+
 ## Fallen, die uns eingeholt haben
 
 **Filter am alten Stylesheet.** Die Auswahl der weiterhin nötigen Regeln lief
@@ -61,6 +72,15 @@ Kommentare vor dem Filtern entfernen.
 **html-Hintergrund.** Der Versteck-Stil des Assemblers setzt `html` auf
 `#1A1A1A`. Ein weisser `body` reicht nicht, weil der Körper nicht die ganze
 Höhe einnimmt. `html{background:#FFF}` am Ende des Stylesheets löst es.
+
+**Die alte Seite blitzte beim Oeffnen auf.** Der Assembler hat den
+Versteck-Stil erst eingesetzt, wenn er die Seite zusammengebaut hatte. Ein
+Sofort-Ausblenden gleich beim Ausfuehren des Skripts reichte nicht: Wix
+entfernt den eingefuegten Stil beim Aufbau der eigenen Seite wieder, gemessen
+nach rund 2,3 Sekunden, und genau dann war die alte Seite etwa 400 ms
+sichtbar. Der Ausblender setzt sich jetzt alle 60 ms selbst neu, bis der Inhalt
+steht; kommt nach 9 Sekunden nichts, gibt er die Wix-Seite frei, damit niemand
+vor einer leeren Seite sitzt.
 
 **Laufzeile stockte.** Ein Scroll-Handler schrieb bei jedem Ereignis
 `animationDuration` neu, was die Animation jedes Mal neu ansetzt. Entfernt.
