@@ -205,3 +205,31 @@ Absicht: zwei Adressen fuer dasselbe Angebot teilen die Sichtbarkeit.
 - Die AGB nennen unter Punkt 5 weiterhin Content-Partnerschaft ab CHF 590 und
   Immobilien-Objektvideo ab CHF 550. Das ist ein Vertragstext, nicht Werbung,
   darum unangetastet. Luka entscheidet.
+
+## Nachbesserungen (11. Dezember, abends)
+
+**Mini-Kachel umgezogen.** Sie stand in einem eigenen Abschnitt ohne
+Innenabstand und klebte an "Projekte". Jetzt steht sie direkt im
+Videos-Abschnitt unter den drei Formaten, mit Abstand oben und dem normalen
+Abschnittsabstand nach unten. Das Label "Eigene Seite" ist weg.
+
+**Seiten-Merkmale sind jetzt positiv.** Statt `data-nv-p="-event"` steht
+ueberall `data-nv-p="home videos agenturen kontakt"`. Eine neue Unterseite
+blendet die Startseiten-Abschnitte damit automatisch aus, ohne dass alle
+Abschnitte erneut angefasst werden muessen.
+
+**Impressum-Seite gebaut.** Eigener Abschnitt im Ersatzblock mit eigener H1,
+aktuellem Stand Dezember 2026 und einem Abschnitt Urheberrecht. Greift,
+sobald der Code auf `/impressum` ausgeliefert wird.
+
+**Logo Ridamm City** aus ridammcity.li geholt, als PNG gerendert, in die
+Wix-Mediathek importiert und in die Kundenleiste gesetzt.
+
+### Offen bei den Logos
+
+- **Gasthaus Hirschen, Mauren** und **Rebstock, Wil** haben keine
+  auffindbare Website. Dateien muessen von Luka kommen.
+- **Gemeinde Balgach**: Das Logo enthaelt das Gemeindewappen. Nach dem
+  Schweizer Wappenschutzgesetz duerfen Gemeindewappen grundsaetzlich nur von
+  der Gemeinde selbst verwendet werden. Ohne schriftliche Erlaubnis bleibt
+  der Schriftzug stehen.
