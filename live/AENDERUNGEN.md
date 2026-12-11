@@ -60,6 +60,39 @@ bereit.
   Rohmaterial-Lieferung. Zaehler formatiert jetzt mit `toLocaleString('de-CH')`,
   damit 2000 als 2'000 erscheint.
 
+## Umstellung auf echtes HTML
+
+Bis hierher lag die ganze Seite base64-verpackt in sieben Skript-Bloecken und
+wurde erst von JavaScript ausgepackt. Im Quelltext stand davon nichts: ohne
+JavaScript sah Google 1532 Zeichen, und zwar den alten Wix-Text.
+
+Gepruefter Befund: Wix schreibt den Inhalt eines Code-Blocks mit
+`position: BODY_END` woertlich in den Quelltext. Ein Testschnipsel tauchte dort
+unveraendert auf und wurde danach wieder entfernt.
+
+Seither liegt die Seite als echtes HTML in den Bloecken:
+
+| Block | Inhalt |
+|---|---|
+| 1 bis 3 | `<style data-nv-css="n">` mit je einem Drittel des Stylesheets |
+| 4 bis 6 | `<div class="nv-blk" data-nv-i="n">` mit je einem Drittel des Rumpfes |
+| 7 | frei |
+
+Jeder Block ist fuer sich gueltiges HTML, kein Element laeuft ueber eine
+Blockgrenze. Die Reihenfolge steht in `data-nv-i` und `data-nv-css`, der
+Assembler sortiert danach, bevor er die Bloecke in `#nv-host` zusammenzieht und
+die Stile in den Kopf haengt. Damit ist die Seite nicht davon abhaengig, in
+welcher Reihenfolge Wix die Bloecke ausgibt.
+
+`.nv-blk{display:none}` steht am Anfang des Stylesheets, damit auf Seiten ohne
+Uebernahme nicht roher Inhalt unter der Wix-Seite auftaucht. Beim Einsammeln
+wandert der Inhalt aus den Bloecken heraus und wird sichtbar. Der Preis: ein
+Crawler ohne JavaScript sieht den Text als versteckt. Sauber waere die
+Seitenauswahl je Code-Block, die es nur in der Wix-Oberflaeche gibt, nicht
+ueber die Schnittstelle.
+
+Ergebnis: sichtbarer Text im Quelltext von 1532 auf 16624 Zeichen.
+
 ## Fallen, die uns eingeholt haben
 
 **Filter am alten Stylesheet.** Die Auswahl der weiterhin nötigen Regeln lief
