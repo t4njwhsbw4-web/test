@@ -155,7 +155,48 @@ vor einer leeren Seite sitzt.
 sonst 400. Ein eigener Veröffentlichen-Aufruf ist nicht nötig: Custom Code geht
 sofort live.
 
-## Noch offen
+## Eigene Seiten pro Adresse (11. Dezember)
+
+**Die Eventvideo-Seite ist eine echte Seite.** `/eventvideo` hat eine eigene
+H1, eigenen Text, eigene Zahlen, die zwei Eventvideos, den Preis und einen
+eigenen Ablauf. Die Startseiten-Abschnitte fallen dort weg.
+
+**Wie es gesteuert wird.** Jeder Abschnitt kann ein Merkmal `data-nv-p`
+tragen. `data-nv-p="event"` heisst: nur auf `/eventvideo`.
+`data-nv-p="-event"` heisst: ueberall ausser dort. Ohne Merkmal steht der
+Abschnitt auf jeder Seite. Die Funktion `nvFilter()` im Assembler liest den
+Pfad, raeumt alles weg, was nicht passt, und zieht die Navigation nach vorn.
+Fuer `/videos` und `/agenturen` sind damit nur noch Merkmale zu setzen, kein
+neuer Mechanismus.
+
+**Der Ersatzblock ist belegt.** Daten 7 traegt jetzt den Eventvideo-Inhalt mit
+`data-nv-i="0"`, kommt also vor Block 1.
+
+**Kundenleiste und Mini-Kachel sind live.** Die Leiste steht ueber dem Film,
+die Kachel verlinkt auf `/eventvideo`.
+
+**Inhalte waren beim Laden unsichtbar.** Der Scroll-Beobachter meldete sich
+beim ersten Aufbau nicht, weil der Inhalt zu dem Zeitpunkt noch unter der
+Wix-Seite lag. Der erste Bildschirm blieb weiss, bis man scrollte. Neu:
+`nvSofort()` setzt alles im Sichtfeld direkt sichtbar, wiederholt sich 60 mal
+im Abstand von 140 ms und haengt zusaetzlich gedrosselt am Scrollen. Die
+Zaehler sind ausgenommen, damit sie weiter hochlaufen.
+
+**Weiterleitungen.** `/eventvideo -> /blank-1` ist weg. Wix hat von sich aus
+`/blank-1 -> /eventvideo` angelegt. `/drehservice -> /agenturen` bleibt mit
+Absicht: zwei Adressen fuer dasselbe Angebot teilen die Sichtbarkeit.
+
+## Noch offen (Stand 11. Dezember)
+
+- `/blank-2` heisst immer noch so und steht in der Sitemap. Entweder im Editor
+  umbenennen oder die Seite loeschen.
+- Das Impressum liegt weiter auf `/blank`.
+- Auf der Startseite stehen drei H1, zwei davon aus dem alten, versteckten
+  Wix-Inhalt. Nur im Editor loeschbar.
+- `/videos` und `/agenturen` zeigen noch die volle Startseite. Mechanismus
+  steht, es fehlen die Merkmale und die eigenen Texte.
+
+## Noch offen (frueher)
 
 - Ridamm und Hirschen fehlen bei den Projekten, es gibt weder Video noch Logo
   in der Wix-Mediathek.
