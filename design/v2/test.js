@@ -1,0 +1,23 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright-core');
+(async () => {
+  const b = await chromium.launch({ args: ['--no-sandbox'] });
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  const errs = [];
+  p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+  await p.goto('file://' + process.cwd() + '/index.html', { waitUntil: 'networkidle' });
+  const read = async () => ({ sum: await p.textContent('#cSum'), n: await p.textContent('#cVal'), unit: await p.textContent('#cUnit') });
+  const wait = () => p.waitForTimeout(800);
+  console.log('Start          ', JSON.stringify(await read()));
+  await p.click('#cPl'); await p.click('#cPl'); await wait();
+  console.log('3x Event-Video ', JSON.stringify(await read()), '(erwartet 600, Mengenrabatt)');
+  await p.click('.c-opt[data-k="film"]'); await wait();
+  console.log('3x Film        ', JSON.stringify(await read()), '(erwartet 2670)');
+  await p.click('.c-opt[data-k="agentur"]'); await wait();
+  console.log('3x Agentur     ', JSON.stringify(await read()), '(erwartet 660)');
+  await p.click('#cMi'); await p.click('#cMi'); await wait();
+  console.log('1x Agentur     ', JSON.stringify(await read()), '(erwartet 220)');
+  console.log('minus gesperrt:', await p.isDisabled('#cMi'));
+  console.log('Fehler:', errs.length ? errs.join(' | ') : 'keine');
+  await b.close();
+})();
