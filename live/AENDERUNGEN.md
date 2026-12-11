@@ -93,6 +93,39 @@ ueber die Schnittstelle.
 
 Ergebnis: sichtbarer Text im Quelltext von 1532 auf 16624 Zeichen.
 
+## Seiten-URLs lassen sich nicht ueber die Schnittstelle aendern
+
+Geprueft: die Wix-API kann Code-Bloecke anlegen, aendern und loeschen, sie kann
+statische Seiten auflisten (`POST /ricos/v1/site-context/static-pages/list`) --
+aber es gibt keinen Endpunkt, der die URL einer statischen Seite setzt. Das
+geht nur im Editor.
+
+Seitenliste mit IDs:
+
+| Titel | ID | Pfad |
+|---|---|---|
+| Home | c1dmp | /home |
+| Videos | msr73 | /videos |
+| Agenturen | l8h6a | /agenturen |
+| Kontakt | mpbwt | /kontakt |
+| Impressum | mw0rd | /blank |
+| eventvideo | yjqmk | /blank-1 |
+| drehservice | ahgzo | /blank-2 |
+
+Behelf: Weiterleitungen ueber
+`POST /seo-redirects-service/v1/create-redirect`.
+
+    /eventvideo  -> /blank-1
+    /drehservice -> /agenturen
+
+`/drehservice` zeigt bewusst auf die bestehende Agenturen-Seite statt auf eine
+zweite, leere Seite mit demselben Angebot: zwei Adressen fuer dieselbe Sache
+teilen die Suchmaschinen-Wirkung auf.
+
+Die Weiterleitung loest die Adresse, nicht die Indexierung: in der Adresszeile
+und bei Google steht weiterhin /blank-1. Sauber wird es erst, wenn die
+URL-Endung im Editor geaendert wird.
+
 ## Fallen, die uns eingeholt haben
 
 **Filter am alten Stylesheet.** Die Auswahl der weiterhin nötigen Regeln lief
